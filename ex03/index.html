@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>유다키's 슈팅게임 by 아빠</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>유다키's 슈팅게임</h1>
+            <p class="subtitle">by 아빠</p>
+        </div>
+        
+        <div class="game-info">
+            <div class="score">점수: <span id="score">0</span></div>
+            <div class="lives">생명: <span id="lives">❤️❤️❤️</span></div>
+            <div class="level">레벨: <span id="level">1</span></div>
+            <div class="boss-health" id="bossHealth" style="display: none;">
+                보스 체력: <span id="bossHealthBar">100%</span>
+            </div>
+        </div>
+        
+        <div class="game-screen">
+            <canvas id="gameCanvas" width="800" height="800"></canvas>
+        </div>
+        
+        <div class="game-controls">
+            <div class="instructions">
+                <p>🎮 조작법: 방향키로 이동, 스페이스바로 발사</p>
+                <p>🎯 목표: 적들을 모두 물리치고 높은 점수를 얻으세요!</p>
+                <p class="key-guide">Q: 게임 종료 | R: 재시작</p>
+            </div>
+            <button id="startBtn" class="start-btn">게임 시작</button>
+            <button id="pauseBtn" class="pause-btn" style="display: none;">일시정지</button>
+        </div>
+        
+        <!-- 모바일 터치 컨트롤 -->
+        <div class="mobile-controls">
+            <div class="joystick" id="joystick">
+                <div class="joystick-knob" id="joystickKnob"></div>
+            </div>
+        </div>
+        <button class="fire-button" id="fireButton">🔥</button>
+        
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2>게임 오버!</h2>
+            <p>최종 점수: <span id="finalScore">0</span></p>
+            <p class="restart-hint">R키를 눌러서 다시 시작하세요!</p>
+        </div>
+        
+        <div class="game-clear" id="gameClear" style="display: none;">
+            <h2>🎉 클리어! 🎉</h2>
+            <p>최종 점수: <span id="clearScore">0</span></p>
+            <p class="restart-hint">R키를 눌러서 다시 시작하세요!</p>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+    <script>
+        // 서비스 워커 등록
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
